@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Producto;
 
 class Proveedor extends Model
 {
@@ -20,4 +21,9 @@ class Proveedor extends Model
         'prov_numero_interior', 'prov_colonia', 'prov_ciudad', 'prov_estado',
         'prov_dias_entrega', 'prov_credito'
     ];
+
+    public function productos()
+{
+    return $this->hasMany(Producto::class, 'prod_id_proveedor', 'prov_id_proveedor');
+}
 }

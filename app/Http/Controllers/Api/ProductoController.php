@@ -1,22 +1,42 @@
 <?php
 
+
 namespace App\Http\Controllers\Api;
 
-use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+use App\Models\Producto;
+use App\Http\Resources\ProductoResource;
+use App\Http\Resources\ProductoCollection;
+use App\Http\Requests\StoreProductoRequest;
+use App\Http\Requests\UpdateProductoRequest;
 
-class ProductoController
+class ProductoController extends Controller
 {
-   public function index()
+    public function index()
+    {
+        return new ProductoCollection(
+            Producto::with('proveedor')->get()
+        );
+    }
+
+    public function show(Producto $producto)
+    {
+        return new ProductoResource(
+            $producto->load('proveedor')
+        );
+    }
+
+    public function store(StoreProductoRequest $request)
 {
-    return ProductoResource::collection(
-        Producto::with('proveedor')->get()
-    );
+    $producto = Producto::create($request->validated());
+
+    return new ProductoResource($producto);
 }
 
-public function show(Producto $producto)
+public function update(UpdateProductoRequest $request, Producto $producto)
 {
-    return new ProductoResource(
-        $producto->load('proveedor')
-    );
+    $producto->update($request->validated());
+
+    return new ProductoResource($producto);
 }
 }

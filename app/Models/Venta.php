@@ -4,6 +4,9 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Cliente;
+use App\Models\Empleado;
+use App\Models\DetalleVenta;
 
 class Venta extends Model
 {
@@ -18,4 +21,19 @@ class Venta extends Model
         'ven_fecha', 'ven_hora', 'ven_forma_pago', 'ven_id_ciente',
         'ven_id_empleado', 'ven_subtotal', 'ven_iva', 'ven_total'
     ];
+
+    public function cliente()
+{
+    return $this->belongsTo(Cliente::class, 'ven_id_ciente', 'cli_id_cliente');
+}
+
+public function empleado()
+{
+    return $this->belongsTo(Empleado::class, 'ven_id_empleado', 'emp_id_empleado');
+}
+
+public function detalles()
+{
+    return $this->hasMany(DetalleVenta::class, 'det_ven_id_venta', 'ven_id_venta');
+}
 }

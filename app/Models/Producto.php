@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Proveedor;
 
 class Producto extends Model
 {
@@ -19,4 +20,8 @@ class Producto extends Model
         'prod_iva', 'prod_precio_publico', 'prod_stock', 'prod_descuento_1',
         'prod_descuento_2', 'prod_descuento_3', 'prod_id_proveedor'
     ];
+    public function proveedor()
+{
+    return $this->belongsTo(Proveedor::class, 'prod_id_proveedor', 'prov_id_proveedor');
+}
 }

@@ -2,21 +2,40 @@
 
 namespace App\Http\Controllers\Api;
 
-use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+use App\Models\DetalleVenta;
+use App\Http\Resources\DetalleVentaResource;
+use App\Http\Resources\DetalleVentaCollection;
+use App\Http\Requests\StoreDetalleVentaRequest;
+use App\Http\Requests\UpdateDetalleVentaRequest;
 
-class DetalleVentaController
+class DetalleVentaController extends Controller
 {
-   public function index()
+    public function index()
     {
-        return DetalleVentaResource::collection(
+        return new DetalleVentaCollection(
             DetalleVenta::with('venta', 'producto')->get()
         );
     }
 
-    public function show(DetalleVenta $detalleVenta)
+    public function show(DetalleVenta $detalle_venta)
     {
         return new DetalleVentaResource(
-            $detalleVenta->load('venta', 'producto')
+            $detalle_venta->load('venta', 'producto')
         );
     }
+
+    public function store(StoreDetalleVentaRequest $request)
+{
+    $detalle = DetalleVenta::create($request->validated());
+
+    return new DetalleVentaResource($detalle->load('venta', 'producto'));
+}
+
+public function update(UpdateDetalleVentaRequest $request, DetalleVenta $detalle_venta)
+{
+    $detalle_venta->update($request->validated());
+
+    return new DetalleVentaResource($detalle_venta->load('venta', 'producto'));
+}
 }

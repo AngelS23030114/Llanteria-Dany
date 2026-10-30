@@ -2,13 +2,20 @@
 
 namespace App\Http\Controllers\Api;
 
-use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+use App\Models\Empleado;
+use App\Http\Resources\EmpleadoResource;
+use App\Http\Resources\EmpleadoCollection;
+use App\Http\Requests\StoreEmpleadoRequest;
+use App\Http\Requests\UpdateEmpleadoRequest;
+use Illuminate\Support\Facades\Hash;
 
-class EmpleadoController
+
+class EmpleadoController extends Controller
 {
-     public function index()
+    public function index()
     {
-        return EmpleadoResource::collection(
+        return new EmpleadoCollection(
             Empleado::with('ventas')->get()
         );
     }
@@ -19,4 +26,28 @@ class EmpleadoController
             $empleado->load('ventas')
         );
     }
+
+    public function store(StoreEmpleadoRequest $request)
+{
+    $datos = $request->validated();
+
+    $datos['emp_contrasena'] = Hash::make($datos['emp_contrasena']);
+
+    $empleado = Empleado::create($datos);
+
+    return new EmpleadoResource($empleado);
+}
+
+public function update(UpdateEmpleadoRequest $request, Empleado $empleado)
+{
+    $datos = $request->validated();
+
+    if (isset($datos['emp_contrasena'])) {
+        $datos['emp_contrasena'] = Hash::make($datos['emp_contrasena']);
+    }
+
+    $empleado->update($datos);
+
+    return new EmpleadoResource($empleado);
+}
 }
