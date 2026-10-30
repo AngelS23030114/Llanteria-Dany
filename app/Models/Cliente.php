@@ -10,7 +10,7 @@ class Cliente extends Model
     /** @use HasFactory<\Database\Factories\ClienteFactory> */
     use HasFactory;
     protected $table = 'clientes';
-    protected $primaryKey = 'cli_id_Cliente';
+    protected $primaryKey = 'cli_id_cliente';
     public $timestamps = false;
 
     protected $fillable = [
