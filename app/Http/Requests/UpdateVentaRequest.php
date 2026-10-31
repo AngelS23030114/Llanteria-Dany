@@ -2,28 +2,26 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class UpdateVentaRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, ValidationRule|array<mixed>|string>
-     */
     public function rules(): array
     {
         return [
-            //
+            'ven_fecha' => 'sometimes|required|date',
+            'ven_hora' => 'sometimes|required',
+            'ven_forma_pago' => 'sometimes|required|string',
+            'ven_id_ciente' => 'sometimes|required|exists:clientes,cli_id_cliente',
+            'ven_id_empleado' => 'sometimes|required|exists:empleados,emp_id_empleado',
+            'ven_subtotal' => 'sometimes|required|numeric',
+            'ven_iva' => 'sometimes|required|numeric',
+            'ven_total' => 'sometimes|required|numeric',
         ];
     }
 }

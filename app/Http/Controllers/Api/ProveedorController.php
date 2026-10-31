@@ -34,13 +34,30 @@ public function store(StoreProveedorRequest $request)
 {
     $proveedor = Proveedor::create($request->validated());
 
-    return new ProveedorResource($proveedor);
+    return response()->json([
+        'mensaje' => 'Proveedor registrado correctamente',
+        'data' => new ProveedorResource($proveedor)
+    ], 201);
 }
 
 public function update(UpdateProveedorRequest $request, Proveedor $proveedor)
 {
     $proveedor->update($request->validated());
 
-    return new ProveedorResource($proveedor);
+    $proveedor->refresh();
+
+    return response()->json([
+        'mensaje' => 'Proveedor actualizado correctamente',
+        'data' => new ProveedorResource($proveedor)
+    ], 200);
+}
+
+public function destroy(Proveedor $proveedor)
+{
+    $proveedor->delete();
+
+    return response()->json([
+        'mensaje' => 'Proveedor eliminado correctamente'
+    ], 200);
 }
 }

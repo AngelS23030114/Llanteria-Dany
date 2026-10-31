@@ -29,13 +29,32 @@ class VentaController extends Controller
 {
     $venta = Venta::create($request->validated());
 
-    return new VentaResource($venta->load('cliente', 'empleado', 'detalles.producto'));
+    return response()->json([
+        'mensaje' => 'Venta registrada correctamente',
+        'data' => new VentaResource(
+            $venta->load('cliente', 'empleado', 'detalles.producto')
+        )
+    ], 201);
 }
 
 public function update(UpdateVentaRequest $request, Venta $venta)
 {
     $venta->update($request->validated());
 
-    return new VentaResource($venta->load('cliente', 'empleado', 'detalles.producto'));
+    return response()->json([
+        'mensaje' => 'Venta actualizada correctamente',
+        'data' => new VentaResource(
+            $venta->load('cliente', 'empleado', 'detalles.producto')
+        )
+    ], 200);
+}
+
+public function destroy(Venta $venta)
+{
+    $venta->delete();
+
+    return response()->json([
+        'mensaje' => 'Venta eliminada correctamente'
+    ], 200);
 }
 }

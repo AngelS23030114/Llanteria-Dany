@@ -27,7 +27,7 @@ class EmpleadoController extends Controller
         );
     }
 
-    public function store(StoreEmpleadoRequest $request)
+  public function store(StoreEmpleadoRequest $request)
 {
     $datos = $request->validated();
 
@@ -35,7 +35,10 @@ class EmpleadoController extends Controller
 
     $empleado = Empleado::create($datos);
 
-    return new EmpleadoResource($empleado);
+    return response()->json([
+        'mensaje' => 'Empleado registrado correctamente',
+        'data' => new EmpleadoResource($empleado)
+    ], 201);
 }
 
 public function update(UpdateEmpleadoRequest $request, Empleado $empleado)
@@ -48,6 +51,18 @@ public function update(UpdateEmpleadoRequest $request, Empleado $empleado)
 
     $empleado->update($datos);
 
-    return new EmpleadoResource($empleado);
+    return response()->json([
+        'mensaje' => 'Empleado actualizado correctamente',
+        'data' => new EmpleadoResource($empleado)
+    ], 200);
+}
+
+public function destroy(Empleado $empleado)
+{
+    $empleado->delete();
+
+    return response()->json([
+        'mensaje' => 'Empleado eliminado correctamente'
+    ], 200);
 }
 }

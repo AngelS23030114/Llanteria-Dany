@@ -8,6 +8,8 @@ use App\Http\Resources\ClienteResource;
 use App\Http\Resources\ClienteCollection;
 use App\Http\Requests\StoreClienteRequest;
 use App\Http\Requests\UpdateClienteRequest;
+use Illuminate\Support\Facades\Hash;
+
 
 class ClienteController extends Controller
 {
@@ -25,18 +27,43 @@ class ClienteController extends Controller
         );
     }
 
-    public function store(StoreClienteRequest $request)
+   public function store(StoreClienteRequest $request)
 {
-    $cliente = Cliente::create($request->validated());
+    $datos = $request->validated();
 
-    return new ClienteResource($cliente);
+    $datos['cli_contrasena'] = Hash::make($datos['cli_contrasena']);
+
+    $cliente = Cliente::create($datos);
+
+    return response()->json([
+        'mensaje' => 'Cliente registrado correctamente',
+        'data' => new ClienteResource($cliente)
+    ], 201);
 }
 
 public function update(UpdateClienteRequest $request, Cliente $cliente)
 {
-    $cliente->update($request->validated());
+    $datos = $request->validated();
 
-    return new ClienteResource($cliente);
+    if (isset($datos['cli_contrasena'])) {
+        $datos['cli_contrasena'] = Hash::make($datos['cli_contrasena']);
+    }
+
+    $cliente->update($datos);
+
+    return response()->json([
+        'mensaje' => 'Cliente actualizado correctamente',
+        'data' => new ClienteResource($cliente)
+    ], 200);
+}
+
+public function destroy(Cliente $cliente)
+{
+    $cliente->delete();
+
+    return response()->json([
+        'mensaje' => 'Cliente eliminado correctamente'
+    ], 200);
 }
 
 }

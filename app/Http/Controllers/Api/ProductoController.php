@@ -30,13 +30,28 @@ class ProductoController extends Controller
 {
     $producto = Producto::create($request->validated());
 
-    return new ProductoResource($producto);
+    return response()->json([
+        'mensaje' => 'Producto registrado correctamente',
+        'data' => new ProductoResource($producto)
+    ], 201);
 }
 
 public function update(UpdateProductoRequest $request, Producto $producto)
 {
     $producto->update($request->validated());
 
-    return new ProductoResource($producto);
+    return response()->json([
+        'mensaje' => 'Producto actualizado correctamente',
+        'data' => new ProductoResource($producto)
+    ], 200);
+}
+
+public function destroy(Producto $producto)
+{
+    $producto->delete();
+
+    return response()->json([
+        'mensaje' => 'Producto eliminado correctamente'
+    ], 200);
 }
 }

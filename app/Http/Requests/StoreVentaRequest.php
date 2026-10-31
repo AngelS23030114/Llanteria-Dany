@@ -4,7 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class UpdateVentaRequest extends FormRequest
+class StoreVentaRequest extends FormRequest
 {
     public function authorize(): bool
     {
@@ -14,16 +14,14 @@ class UpdateVentaRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'ven_fecha' => 'sometimes|required|date',
-            'ven_hora' => 'sometimes|required',
-            'ven_forma_pago' => 'sometimes|required|string',
-            'ven_id_ciente' => 'sometimes|required|exists:clientes,cli_id_cliente',
-            'ven_id_empleado' => 'sometimes|required|exists:empleados,emp_id_empleado',
-            'ven_subtotal' => 'sometimes|required|numeric',
-            'ven_iva' => 'sometimes|required|numeric',
-            'ven_total' => 'sometimes|required|numeric',
+            'ven_fecha' => 'required|date',
+            'ven_hora' => 'required',
+            'ven_forma_pago' => 'required|string',
+            'ven_id_ciente' => 'required|exists:clientes,cli_id_cliente',
+            'ven_id_empleado' => 'required|exists:empleados,emp_id_empleado',
+            'ven_subtotal' => 'required|numeric',
+            'ven_iva' => 'required|numeric',
+            'ven_total' => 'required|numeric',
         ];
     }
 }
-
-
