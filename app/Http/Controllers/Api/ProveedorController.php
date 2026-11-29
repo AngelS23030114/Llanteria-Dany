@@ -25,10 +25,7 @@ class ProveedorController extends Controller
             $proveedor->load('productos')
         );
     }
-    public function productos()
-{
-    return $this->hasMany(Producto::class, 'prod_id_proveedor', 'prov_id_proveedor');
-}
+   
 
 public function store(StoreProveedorRequest $request)
 {
