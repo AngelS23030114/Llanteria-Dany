@@ -1,4 +1,5 @@
 <?php
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -8,11 +9,12 @@ use App\Http\Controllers\Api\ProductoController;
 use App\Http\Controllers\Api\ProveedorController;
 use App\Http\Controllers\Api\VentaController;
 use App\Http\Controllers\Api\DetalleVentaController;
-use App\Http\Controllers\Api\Auth\LoginController;
+use App\Http\Controllers\LoginController;
 
 
 // Ruta publica para iniciar sesion
 Route::post('/login', [LoginController::class, 'login']);
+
 
 // Rutas protegidas con Sanctum
 Route::middleware('auth:sanctum')->group(function () {
@@ -24,23 +26,59 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/user', function (Request $request) {
         return $request->user();
     });
- });
 
-Route::apiResource('clientes', ClienteController::class)
-    ->only(['index', 'show', 'store', 'update', 'destroy']);
+    // CRUD de clientes
+    Route::apiResource('clientes', ClienteController::class)
+        ->only(['index', 'show', 'store', 'update', 'destroy'])
+        ->middlewareFor('index', 'can:ver-clientes')
+        ->middlewareFor('show', 'can:ver-clientes')
+        ->middlewareFor('store', 'can:crear-clientes')
+        ->middlewareFor('update', 'can:editar-clientes')
+        ->middlewareFor('destroy', 'can:eliminar-clientes');
 
-Route::apiResource('empleados', EmpleadoController::class)
-    ->only(['index', 'show', 'store', 'update', 'destroy']);
+    // CRUD de empleados
+    Route::apiResource('empleados', EmpleadoController::class)
+        ->only(['index', 'show', 'store', 'update', 'destroy'])
+        ->middlewareFor('index', 'can:ver-empleados')
+        ->middlewareFor('show', 'can:ver-empleados')
+        ->middlewareFor('store', 'can:crear-empleados')
+        ->middlewareFor('update', 'can:editar-empleados')
+        ->middlewareFor('destroy', 'can:eliminar-empleados');
 
-Route::apiResource('productos', ProductoController::class)
-    ->only(['index', 'show', 'store', 'update', 'destroy']);
+    // CRUD de productos
+    Route::apiResource('productos', ProductoController::class)
+        ->only(['index', 'show', 'store', 'update', 'destroy'])
+        ->middlewareFor('index', 'can:ver-productos')
+        ->middlewareFor('show', 'can:ver-productos')
+        ->middlewareFor('store', 'can:crear-productos')
+        ->middlewareFor('update', 'can:editar-productos')
+        ->middlewareFor('destroy', 'can:eliminar-productos');
 
-Route::apiResource('proveedores', ProveedorController::class)
-    ->only(['index', 'show', 'store', 'update', 'destroy'])
-    ->parameters(['proveedores' => 'proveedor']);
+    // CRUD de proveedores
+    Route::apiResource('proveedores', ProveedorController::class)
+        ->only(['index', 'show', 'store', 'update', 'destroy'])
+        ->parameters(['proveedores' => 'proveedor'])
+        ->middlewareFor('index', 'can:ver-proveedores')
+        ->middlewareFor('show', 'can:ver-proveedores')
+        ->middlewareFor('store', 'can:crear-proveedores')
+        ->middlewareFor('update', 'can:editar-proveedores')
+        ->middlewareFor('destroy', 'can:eliminar-proveedores');
 
-Route::apiResource('ventas', VentaController::class)
-    ->only(['index', 'show', 'store', 'update', 'destroy']);
+    // CRUD de ventas
+    Route::apiResource('ventas', VentaController::class)
+        ->only(['index', 'show', 'store', 'update', 'destroy'])
+        ->middlewareFor('index', 'can:ver-ventas')
+        ->middlewareFor('show', 'can:ver-ventas')
+        ->middlewareFor('store', 'can:crear-ventas')
+        ->middlewareFor('update', 'can:editar-ventas')
+        ->middlewareFor('destroy', 'can:eliminar-ventas');
 
-Route::apiResource('detalle-ventas', DetalleVentaController::class)
-    ->only(['index', 'show', 'store', 'update', 'destroy']);
+    // CRUD de detalles de ventas
+    Route::apiResource('detalle-ventas', DetalleVentaController::class)
+        ->only(['index', 'show', 'store', 'update', 'destroy'])
+        ->middlewareFor('index', 'can:ver-detalle-ventas')
+        ->middlewareFor('show', 'can:ver-detalle-ventas')
+        ->middlewareFor('store', 'can:crear-detalle-ventas')
+        ->middlewareFor('update', 'can:editar-detalle-ventas')
+        ->middlewareFor('destroy', 'can:eliminar-detalle-ventas');
+});

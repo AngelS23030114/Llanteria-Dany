@@ -1,8 +1,7 @@
 <?php
 
-namespace App\Http\Controllers\Api;
+namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
@@ -10,7 +9,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class LoginController extends Controller
 {
-    public function store(Request $request)
+    public function login(Request $request)
     {
         $request->validate([
             'correo' => 'required|email',
@@ -37,7 +36,7 @@ class LoginController extends Controller
         ], Response::HTTP_OK);
     }
 
-    public function destroy(Request $request)
+    public function logout(Request $request)
     {
         $request->user()->currentAccessToken()->delete();
 
@@ -46,4 +45,3 @@ class LoginController extends Controller
         ], Response::HTTP_OK);
     }
 }
-
