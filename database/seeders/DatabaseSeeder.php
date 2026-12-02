@@ -3,17 +3,18 @@
 namespace Database\Seeders;
 
 use App\Models\Cliente;
-use App\Models\Empleado;
-use App\Models\Proveedor;
-use App\Models\Producto;
-use App\Models\Venta;
 use App\Models\DetalleVenta;
+use App\Models\Empleado;
+use App\Models\Producto;
+use App\Models\Proveedor;
+use App\Models\Venta;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        $this->call(RolePermissionSeeder::class);
         // 1. Crear Clientes, Empleados y Proveedores
         Cliente::factory(10)->create();
         Empleado::factory(5)->create();
@@ -35,7 +36,7 @@ class DatabaseSeeder extends Seeder
         // 3. Crear 10 Ventas
         foreach (range(1, 10) as $i) {
             Venta::factory()->create([
-                'ven_id_ciente' => $clienteIds->random(),
+                'ven_id_cliente' => $clienteIds->random(),
                 'ven_id_empleado' => $empleadoIds->random(),
             ]);
         }

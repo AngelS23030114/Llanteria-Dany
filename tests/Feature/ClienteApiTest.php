@@ -1,29 +1,25 @@
-
 <?php
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Foundation\Testing\WithFaker;
-use Symfony\Component\HttpFoundation\Response;
 use App\Models\Cliente;
 use App\Models\User;
-use Laravel\Sanctum\Sanctum;
 use Database\Seeders\RolesAndPermissionsSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Testing\WithFaker;
+use Laravel\Sanctum\Sanctum;
+use Symfony\Component\HttpFoundation\Response;
 
 uses(RefreshDatabase::class);
 uses(WithFaker::class);
 
 beforeEach(function () {
-
     $this->seed(RolesAndPermissionsSeeder::class);
 
     $this->usuarioAdmin = User::factory()->create();
     $this->usuarioAdmin->assignRole('Administrador');
-
 });
 
 // Prueba para listar clientes
 test('index', function () {
-
     Sanctum::actingAs($this->usuarioAdmin);
 
     Cliente::factory(3)->create();
@@ -32,6 +28,7 @@ test('index', function () {
 
     $response->assertStatus(Response::HTTP_OK)
         ->assertJsonCount(3, 'data')
+        ->assertJsonMissingPath('data.0.cli_contrasena')
         ->assertJsonStructure([
             'data' => [
                 [
@@ -40,14 +37,13 @@ test('index', function () {
                     'cli_ap_paterno',
                     'cli_ap_mater',
                     'cli_correo',
-                ]
-            ]
+                ],
+            ],
         ]);
 });
 
 // Prueba para consultar un cliente
 test('show', function () {
-
     Sanctum::actingAs($this->usuarioAdmin);
 
     $cliente = Cliente::factory()->create();
@@ -55,6 +51,7 @@ test('show', function () {
     $response = $this->getJson('/api/clientes/' . $cliente->cli_id_cliente);
 
     $response->assertStatus(Response::HTTP_OK)
+        ->assertJsonMissingPath('data.cli_contrasena')
         ->assertJsonStructure([
             'data' => [
                 'cli_id_cliente',
@@ -62,13 +59,12 @@ test('show', function () {
                 'cli_ap_paterno',
                 'cli_ap_mater',
                 'cli_correo',
-            ]
+            ],
         ]);
 });
 
 // Prueba para registrar un cliente
 test('store', function () {
-
     Sanctum::actingAs($this->usuarioAdmin);
 
     $datos = [
@@ -93,7 +89,7 @@ test('store', function () {
     $response->assertStatus(Response::HTTP_CREATED)
         ->assertJsonStructure([
             'mensaje',
-            'data'
+            'data',
         ]);
 
     $this->assertDatabaseHas('clientes', [
@@ -104,7 +100,6 @@ test('store', function () {
 
 // Prueba para actualizar un cliente
 test('update', function () {
-
     Sanctum::actingAs($this->usuarioAdmin);
 
     $cliente = Cliente::factory()->create();
@@ -116,7 +111,7 @@ test('update', function () {
     $response->assertStatus(Response::HTTP_OK)
         ->assertJsonStructure([
             'mensaje',
-            'data'
+            'data',
         ]);
 
     $this->assertDatabaseHas('clientes', [
@@ -127,7 +122,6 @@ test('update', function () {
 
 // Prueba para eliminar un cliente
 test('destroy', function () {
-
     Sanctum::actingAs($this->usuarioAdmin);
 
     $cliente = Cliente::factory()->create();
@@ -143,7 +137,6 @@ test('destroy', function () {
 
 // Prueba para consultar un cliente inexistente
 test('not found', function () {
-
     Sanctum::actingAs($this->usuarioAdmin);
 
     $response = $this->getJson('/api/clientes/999999');
@@ -153,8 +146,8 @@ test('not found', function () {
 
 // Prueba para verificar que no se permita el acceso sin autenticacion
 test('unauthorized', function () {
-
     $response = $this->getJson('/api/clientes');
 
     $response->assertStatus(Response::HTTP_UNAUTHORIZED);
 });
+
