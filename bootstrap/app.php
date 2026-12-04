@@ -16,15 +16,33 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
-<<<<<<< HEAD
-    ->withMiddleware(function (Middleware $middleware) {
+    ->withMiddleware(function (Middleware $middleware): void {
+
+        // Configuración de roles y permisos
         $middleware->alias([
             'role' => RoleMiddleware::class,
             'permission' => PermissionMiddleware::class,
             'role_or_permission' => RoleOrPermissionMiddleware::class,
         ]);
+
+        // Configuración de protección CSRF
+        $middleware->validateCsrfTokens(except: [
+            'api/*'
+        ]);
+
+        // Redirección de usuarios no autenticados
+        $middleware->redirectGuestsTo(
+            fn (Request $request) => $request->is('api/*') ? null : route('login')
+        );
     })
-    ->withExceptions(function (Exceptions $exceptions) {
+    ->withExceptions(function (Exceptions $exceptions): void {
+
+        // Respuestas JSON para las solicitudes API
+        $exceptions->shouldRenderJsonWhen(
+            fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
+        );
+
+        // Manejo de errores de permisos
         $exceptions->render(function (UnauthorizedException $e, Request $request) {
             if ($request->is('api/*')) {
                 return response()->json([
@@ -34,15 +52,5 @@ return Application::configure(basePath: dirname(__DIR__))
                 ], 403);
             }
         });
-=======
-    ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->redirectGuestsTo(
-            fn (Request $request) => $request->is('api/*') ? null : route('login')
-        );
-    })
-    ->withExceptions(function (Exceptions $exceptions): void {
-        $exceptions->shouldRenderJsonWhen(
-            fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
-        );
->>>>>>> 51d5f6e26a52633300c3c6bc8b5c1066080e2631
     })->create();
+

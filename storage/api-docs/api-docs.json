@@ -1,0 +1,1651 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "My Application API",
+        "description": "API documentation for My Application",
+        "contact": {
+            "name": "API Support",
+            "url": "https://example.com/support",
+            "email": "support@example.com"
+        },
+        "license": {
+            "name": "Apache 2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
+        },
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "http://localhost:8000",
+            "description": "Local development server"
+        },
+        {
+            "url": "https://api.example.com",
+            "description": "Production server"
+        }
+    ],
+    "paths": {
+        "/api/clientes": {
+            "get": {
+                "tags": [
+                    "Clientes"
+                ],
+                "summary": "Obtener todos los clientes",
+                "operationId": "f8eafbc2e9500413091c7f84a4470b84",
+                "responses": {
+                    "200": {
+                        "description": "Lista de clientes"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Clientes"
+                ],
+                "summary": "Registrar un cliente",
+                "operationId": "2a8a28c7aec782e1af95193a65053e68",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "cli_nombre": {
+                                        "type": "string",
+                                        "example": "Juan"
+                                    },
+                                    "cli_ap_paterno": {
+                                        "type": "string",
+                                        "example": "Pérez"
+                                    },
+                                    "cli_ap_mater": {
+                                        "type": "string",
+                                        "example": "García"
+                                    },
+                                    "cli_correo": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "example": "juan@correo.com"
+                                    },
+                                    "cli_contrasena": {
+                                        "type": "string",
+                                        "format": "password",
+                                        "example": "Cliente123"
+                                    },
+                                    "cli_telefono": {
+                                        "type": "string",
+                                        "example": "7861234567"
+                                    },
+                                    "cli_tipo_cliente": {
+                                        "type": "string",
+                                        "example": "Frecuente"
+                                    },
+                                    "cli_calle": {
+                                        "type": "string",
+                                        "example": "Morelos"
+                                    },
+                                    "cli_numero_exterior": {
+                                        "type": "string",
+                                        "example": "25"
+                                    },
+                                    "cli_numero_interior": {
+                                        "type": "string",
+                                        "nullable": true,
+                                        "example": "2"
+                                    },
+                                    "cli_colonia": {
+                                        "type": "string",
+                                        "example": "Centro"
+                                    },
+                                    "cli_ciudad": {
+                                        "type": "string",
+                                        "example": "Ciudad Hidalgo"
+                                    },
+                                    "cli_estado": {
+                                        "type": "string",
+                                        "example": "Michoacán"
+                                    },
+                                    "cli_datos_facturacion": {
+                                        "type": "string",
+                                        "nullable": true,
+                                        "example": "RFC: PEGJ900101ABC"
+                                    }
+                                },
+                                "required": [
+                                    "cli_nombre",
+                                    "cli_ap_paterno",
+                                    "cli_ap_mater",
+                                    "cli_correo",
+                                    "cli_contrasena",
+                                    "cli_telefono",
+                                    "cli_tipo_cliente",
+                                    "cli_calle",
+                                    "cli_numero_exterior",
+                                    "cli_colonia",
+                                    "cli_ciudad",
+                                    "cli_estado"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Cliente registrado correctamente"
+                    },
+                    "422": {
+                        "description": "Error de validación"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/clientes/{cliente}": {
+            "get": {
+                "tags": [
+                    "Clientes"
+                ],
+                "summary": "Obtener un cliente por ID",
+                "operationId": "2bbd3ec38dccb387c6804e4c5bf3b360",
+                "parameters": [
+                    {
+                        "name": "cliente",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Cliente encontrado"
+                    },
+                    "404": {
+                        "description": "Cliente no encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Clientes"
+                ],
+                "summary": "Actualizar un cliente",
+                "operationId": "c7b5806e3c99d0ce2a9909f02cc9e3f8",
+                "parameters": [
+                    {
+                        "name": "cliente",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "cli_nombre": {
+                                        "type": "string",
+                                        "example": "Juan"
+                                    },
+                                    "cli_ap_paterno": {
+                                        "type": "string",
+                                        "example": "Pérez"
+                                    },
+                                    "cli_ap_mater": {
+                                        "type": "string",
+                                        "example": "García"
+                                    },
+                                    "cli_correo": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "example": "juan@correo.com"
+                                    },
+                                    "cli_contrasena": {
+                                        "type": "string",
+                                        "format": "password",
+                                        "example": "Cliente123"
+                                    },
+                                    "cli_telefono": {
+                                        "type": "string",
+                                        "example": "7861234567"
+                                    },
+                                    "cli_tipo_cliente": {
+                                        "type": "string",
+                                        "example": "Frecuente"
+                                    },
+                                    "cli_calle": {
+                                        "type": "string",
+                                        "example": "Morelos"
+                                    },
+                                    "cli_numero_exterior": {
+                                        "type": "string",
+                                        "example": "25"
+                                    },
+                                    "cli_numero_interior": {
+                                        "type": "string",
+                                        "nullable": true,
+                                        "example": "2"
+                                    },
+                                    "cli_colonia": {
+                                        "type": "string",
+                                        "example": "Centro"
+                                    },
+                                    "cli_ciudad": {
+                                        "type": "string",
+                                        "example": "Ciudad Hidalgo"
+                                    },
+                                    "cli_estado": {
+                                        "type": "string",
+                                        "example": "Michoacán"
+                                    },
+                                    "cli_datos_facturacion": {
+                                        "type": "string",
+                                        "nullable": true,
+                                        "example": "RFC: PEGJ900101ABC"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Cliente actualizado correctamente"
+                    },
+                    "404": {
+                        "description": "Cliente no encontrado"
+                    },
+                    "422": {
+                        "description": "Error de validación"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Clientes"
+                ],
+                "summary": "Eliminar un cliente",
+                "operationId": "0029352721690d81679bca6bda790f5a",
+                "parameters": [
+                    {
+                        "name": "cliente",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Cliente eliminado correctamente"
+                    },
+                    "404": {
+                        "description": "Cliente no encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/detalle-ventas": {
+            "get": {
+                "tags": [
+                    "Detalle de ventas"
+                ],
+                "summary": "Obtener todos los detalles de ventas",
+                "operationId": "5714ae7be32d51777acb66033ef00ef4",
+                "responses": {
+                    "200": {
+                        "description": "Lista de detalles de ventas"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Detalle de ventas"
+                ],
+                "summary": "Registrar un detalle de venta",
+                "operationId": "6f6a0048ff17db104cd50f611db5f89a",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "det_ven_id_venta": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "det_ven_id_producto": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "det_ven_precio": {
+                                        "type": "number",
+                                        "example": 1500
+                                    },
+                                    "det_ven_iva": {
+                                        "type": "number",
+                                        "example": 240
+                                    },
+                                    "det_ven_cantidad": {
+                                        "type": "integer",
+                                        "example": 2
+                                    }
+                                },
+                                "required": [
+                                    "det_ven_id_venta",
+                                    "det_ven_id_producto",
+                                    "det_ven_precio",
+                                    "det_ven_iva",
+                                    "det_ven_cantidad"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Detalle de venta registrado correctamente"
+                    },
+                    "422": {
+                        "description": "Error de validación"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/detalle-ventas/{detalle_venta}": {
+            "get": {
+                "tags": [
+                    "Detalle de ventas"
+                ],
+                "summary": "Obtener un detalle de venta por ID",
+                "operationId": "b9a55d2cd3f54fca658665c613cea888",
+                "parameters": [
+                    {
+                        "name": "detalle_venta",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Detalle de venta encontrado"
+                    },
+                    "404": {
+                        "description": "Detalle de venta no encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Detalle de ventas"
+                ],
+                "summary": "Actualizar un detalle de venta",
+                "operationId": "d5a7471e72ed0a3739f3436ffa488ccf",
+                "parameters": [
+                    {
+                        "name": "detalle_venta",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "det_ven_id_venta": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "det_ven_id_producto": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "det_ven_precio": {
+                                        "type": "number",
+                                        "example": 1500
+                                    },
+                                    "det_ven_iva": {
+                                        "type": "number",
+                                        "example": 240
+                                    },
+                                    "det_ven_cantidad": {
+                                        "type": "integer",
+                                        "example": 2
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Detalle de venta actualizado correctamente"
+                    },
+                    "404": {
+                        "description": "Detalle de venta no encontrado"
+                    },
+                    "422": {
+                        "description": "Error de validación"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Detalle de ventas"
+                ],
+                "summary": "Eliminar un detalle de venta",
+                "operationId": "18deab9be12bb0b4c9073a0e14686bc3",
+                "parameters": [
+                    {
+                        "name": "detalle_venta",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Detalle de venta eliminado correctamente"
+                    },
+                    "404": {
+                        "description": "Detalle de venta no encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/empleados": {
+            "get": {
+                "tags": [
+                    "Empleados"
+                ],
+                "summary": "Obtener todos los empleados",
+                "operationId": "843734bf35749b554c0f44b8631d7492",
+                "responses": {
+                    "200": {
+                        "description": "Lista de empleados"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Empleados"
+                ],
+                "summary": "Registrar un empleado",
+                "operationId": "797a90b42ba6eabad784c56e6287912f",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "emp_nombre": {
+                                        "type": "string",
+                                        "example": "Pedro"
+                                    },
+                                    "emp_ap_paterno": {
+                                        "type": "string",
+                                        "example": "López"
+                                    },
+                                    "emp_ap_mater": {
+                                        "type": "string",
+                                        "example": "García"
+                                    },
+                                    "emp_correo": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "example": "empleado@llanteria.com"
+                                    },
+                                    "emp_contrasena": {
+                                        "type": "string",
+                                        "format": "password",
+                                        "example": "Empleado123"
+                                    },
+                                    "emp_telefono": {
+                                        "type": "string",
+                                        "example": "7861234567"
+                                    },
+                                    "emp_telefono_emergencia": {
+                                        "type": "string",
+                                        "example": "7861234568"
+                                    },
+                                    "emp_fecha_ingreso": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2026-12-01"
+                                    }
+                                },
+                                "required": [
+                                    "emp_nombre",
+                                    "emp_ap_paterno",
+                                    "emp_ap_mater",
+                                    "emp_correo",
+                                    "emp_contrasena",
+                                    "emp_telefono",
+                                    "emp_telefono_emergencia",
+                                    "emp_fecha_ingreso"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Empleado registrado correctamente"
+                    },
+                    "422": {
+                        "description": "Error de validación"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/empleados/{empleado}": {
+            "get": {
+                "tags": [
+                    "Empleados"
+                ],
+                "summary": "Obtener un empleado por ID",
+                "operationId": "541b57beb0c1b7f958cea023eec55fb4",
+                "parameters": [
+                    {
+                        "name": "empleado",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Empleado encontrado"
+                    },
+                    "404": {
+                        "description": "Empleado no encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Empleados"
+                ],
+                "summary": "Actualizar un empleado",
+                "operationId": "562e3aef45d308b537a3ba5d3b6fe66d",
+                "parameters": [
+                    {
+                        "name": "empleado",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "emp_nombre": {
+                                        "type": "string",
+                                        "example": "Pedro"
+                                    },
+                                    "emp_ap_paterno": {
+                                        "type": "string",
+                                        "example": "López"
+                                    },
+                                    "emp_ap_mater": {
+                                        "type": "string",
+                                        "example": "García"
+                                    },
+                                    "emp_correo": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "example": "empleado@llanteria.com"
+                                    },
+                                    "emp_contrasena": {
+                                        "type": "string",
+                                        "format": "password",
+                                        "example": "Empleado123"
+                                    },
+                                    "emp_telefono": {
+                                        "type": "string",
+                                        "example": "7861234567"
+                                    },
+                                    "emp_telefono_emergencia": {
+                                        "type": "string",
+                                        "example": "7861234568"
+                                    },
+                                    "emp_fecha_ingreso": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2026-12-01"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Empleado actualizado correctamente"
+                    },
+                    "404": {
+                        "description": "Empleado no encontrado"
+                    },
+                    "422": {
+                        "description": "Error de validación"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Empleados"
+                ],
+                "summary": "Eliminar un empleado",
+                "operationId": "ad3c61ed09f0dfee2e889a84f7fa3b5e",
+                "parameters": [
+                    {
+                        "name": "empleado",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Empleado eliminado correctamente"
+                    },
+                    "404": {
+                        "description": "Empleado no encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/productos": {
+            "get": {
+                "tags": [
+                    "Productos"
+                ],
+                "summary": "Obtener todos los productos",
+                "operationId": "70a301af8ea04ce2f2596a58758632cd",
+                "responses": {
+                    "200": {
+                        "description": "Lista de productos"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Productos"
+                ],
+                "summary": "Registrar un producto",
+                "operationId": "4ff8851cb6bfe92aa226cdc804917ff0",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "prod_marca": {
+                                        "type": "string",
+                                        "example": "Michelin"
+                                    },
+                                    "prod_subtipo": {
+                                        "type": "string",
+                                        "example": "Deportivo"
+                                    },
+                                    "prod_medida": {
+                                        "type": "string",
+                                        "example": "205/55 R16"
+                                    },
+                                    "prod_precio_sin_iva": {
+                                        "type": "number",
+                                        "example": 1500
+                                    },
+                                    "prod_iva": {
+                                        "type": "number",
+                                        "example": 240
+                                    },
+                                    "prod_precio_publico": {
+                                        "type": "number",
+                                        "example": 1740
+                                    },
+                                    "prod_stock": {
+                                        "type": "integer",
+                                        "example": 20
+                                    },
+                                    "prod_descuento_1": {
+                                        "type": "number",
+                                        "example": 5
+                                    },
+                                    "prod_descuento_2": {
+                                        "type": "number",
+                                        "example": 10
+                                    },
+                                    "prod_descuento_3": {
+                                        "type": "number",
+                                        "example": 15
+                                    },
+                                    "prod_id_proveedor": {
+                                        "type": "integer",
+                                        "example": 1
+                                    }
+                                },
+                                "required": [
+                                    "prod_marca",
+                                    "prod_subtipo",
+                                    "prod_medida",
+                                    "prod_precio_sin_iva",
+                                    "prod_iva",
+                                    "prod_precio_publico",
+                                    "prod_stock",
+                                    "prod_id_proveedor"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Producto registrado correctamente"
+                    },
+                    "422": {
+                        "description": "Error de validación"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/productos/{producto}": {
+            "get": {
+                "tags": [
+                    "Productos"
+                ],
+                "summary": "Obtener un producto por ID",
+                "operationId": "e9473fa0579696e2bf18dbc66ded7556",
+                "parameters": [
+                    {
+                        "name": "producto",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Producto encontrado"
+                    },
+                    "404": {
+                        "description": "Producto no encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Productos"
+                ],
+                "summary": "Actualizar un producto",
+                "operationId": "8dd1d809a11f298b920e852c19f33d98",
+                "parameters": [
+                    {
+                        "name": "producto",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "prod_marca": {
+                                        "type": "string",
+                                        "example": "Michelin"
+                                    },
+                                    "prod_subtipo": {
+                                        "type": "string",
+                                        "example": "Deportivo"
+                                    },
+                                    "prod_medida": {
+                                        "type": "string",
+                                        "example": "205/55 R16"
+                                    },
+                                    "prod_precio_sin_iva": {
+                                        "type": "number",
+                                        "example": 1500
+                                    },
+                                    "prod_iva": {
+                                        "type": "number",
+                                        "example": 240
+                                    },
+                                    "prod_precio_publico": {
+                                        "type": "number",
+                                        "example": 1740
+                                    },
+                                    "prod_stock": {
+                                        "type": "integer",
+                                        "example": 20
+                                    },
+                                    "prod_descuento_1": {
+                                        "type": "number",
+                                        "example": 5
+                                    },
+                                    "prod_descuento_2": {
+                                        "type": "number",
+                                        "example": 10
+                                    },
+                                    "prod_descuento_3": {
+                                        "type": "number",
+                                        "example": 15
+                                    },
+                                    "prod_id_proveedor": {
+                                        "type": "integer",
+                                        "example": 1
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Producto actualizado correctamente"
+                    },
+                    "404": {
+                        "description": "Producto no encontrado"
+                    },
+                    "422": {
+                        "description": "Error de validación"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Productos"
+                ],
+                "summary": "Eliminar un producto",
+                "operationId": "67c891f59ac40edfe3f3776b17497161",
+                "parameters": [
+                    {
+                        "name": "producto",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Producto eliminado correctamente"
+                    },
+                    "404": {
+                        "description": "Producto no encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/proveedores": {
+            "get": {
+                "tags": [
+                    "Proveedores"
+                ],
+                "summary": "Obtener todos los proveedores",
+                "operationId": "7f6ed20dc86f1682aa7e31d71afa37df",
+                "responses": {
+                    "200": {
+                        "description": "Lista de proveedores"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Proveedores"
+                ],
+                "summary": "Registrar un proveedor",
+                "operationId": "a1046f3d7a3c804651bf420761995e57",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "prov_nombre": {
+                                        "type": "string",
+                                        "example": "Carlos"
+                                    },
+                                    "prov_ap_paterno": {
+                                        "type": "string",
+                                        "example": "González"
+                                    },
+                                    "prov_ap_mater": {
+                                        "type": "string",
+                                        "example": "López"
+                                    },
+                                    "prov_correo_contacto": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "example": "proveedor@correo.com"
+                                    },
+                                    "prov_telefono": {
+                                        "type": "string",
+                                        "example": "7861234567"
+                                    },
+                                    "prov_telefono_agente": {
+                                        "type": "string",
+                                        "example": "7861234568"
+                                    },
+                                    "prov_calle": {
+                                        "type": "string",
+                                        "example": "Calle Morelos"
+                                    },
+                                    "prov_numero_exterior": {
+                                        "type": "string",
+                                        "example": "25"
+                                    },
+                                    "prov_numero_interior": {
+                                        "type": "string",
+                                        "nullable": true,
+                                        "example": "2"
+                                    },
+                                    "prov_colonia": {
+                                        "type": "string",
+                                        "example": "Centro"
+                                    },
+                                    "prov_ciudad": {
+                                        "type": "string",
+                                        "example": "Ciudad Hidalgo"
+                                    },
+                                    "prov_estado": {
+                                        "type": "string",
+                                        "example": "Michoacán"
+                                    },
+                                    "prov_dias_entrega": {
+                                        "type": "integer",
+                                        "example": 3
+                                    },
+                                    "prov_credito": {
+                                        "type": "number",
+                                        "example": 15000
+                                    }
+                                },
+                                "required": [
+                                    "prov_nombre",
+                                    "prov_ap_paterno",
+                                    "prov_ap_mater",
+                                    "prov_correo_contacto",
+                                    "prov_telefono",
+                                    "prov_telefono_agente",
+                                    "prov_calle",
+                                    "prov_numero_exterior",
+                                    "prov_colonia",
+                                    "prov_ciudad",
+                                    "prov_estado",
+                                    "prov_dias_entrega",
+                                    "prov_credito"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Proveedor registrado correctamente"
+                    },
+                    "422": {
+                        "description": "Error de validación"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/proveedores/{proveedor}": {
+            "get": {
+                "tags": [
+                    "Proveedores"
+                ],
+                "summary": "Obtener un proveedor por ID",
+                "operationId": "c6b9fe3a8c7be6d4981fec837196a014",
+                "parameters": [
+                    {
+                        "name": "proveedor",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Proveedor encontrado"
+                    },
+                    "404": {
+                        "description": "Proveedor no encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Proveedores"
+                ],
+                "summary": "Actualizar un proveedor",
+                "operationId": "82499c16b8bb4b4b9ebd002143f87a00",
+                "parameters": [
+                    {
+                        "name": "proveedor",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "prov_nombre": {
+                                        "type": "string",
+                                        "example": "Carlos"
+                                    },
+                                    "prov_ap_paterno": {
+                                        "type": "string",
+                                        "example": "González"
+                                    },
+                                    "prov_ap_mater": {
+                                        "type": "string",
+                                        "example": "López"
+                                    },
+                                    "prov_correo_contacto": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "example": "proveedor@correo.com"
+                                    },
+                                    "prov_telefono": {
+                                        "type": "string",
+                                        "example": "7861234567"
+                                    },
+                                    "prov_telefono_agente": {
+                                        "type": "string",
+                                        "example": "7861234568"
+                                    },
+                                    "prov_calle": {
+                                        "type": "string",
+                                        "example": "Calle Morelos"
+                                    },
+                                    "prov_numero_exterior": {
+                                        "type": "string",
+                                        "example": "25"
+                                    },
+                                    "prov_numero_interior": {
+                                        "type": "string",
+                                        "nullable": true,
+                                        "example": "2"
+                                    },
+                                    "prov_colonia": {
+                                        "type": "string",
+                                        "example": "Centro"
+                                    },
+                                    "prov_ciudad": {
+                                        "type": "string",
+                                        "example": "Ciudad Hidalgo"
+                                    },
+                                    "prov_estado": {
+                                        "type": "string",
+                                        "example": "Michoacán"
+                                    },
+                                    "prov_dias_entrega": {
+                                        "type": "integer",
+                                        "example": 3
+                                    },
+                                    "prov_credito": {
+                                        "type": "number",
+                                        "example": 15000
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Proveedor actualizado correctamente"
+                    },
+                    "404": {
+                        "description": "Proveedor no encontrado"
+                    },
+                    "422": {
+                        "description": "Error de validación"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Proveedores"
+                ],
+                "summary": "Eliminar un proveedor",
+                "operationId": "47a110d4ed4857ec2989a4521dec34ee",
+                "parameters": [
+                    {
+                        "name": "proveedor",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Proveedor eliminado correctamente"
+                    },
+                    "404": {
+                        "description": "Proveedor no encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/ventas": {
+            "get": {
+                "tags": [
+                    "Ventas"
+                ],
+                "summary": "Obtener todas las ventas",
+                "operationId": "f1ce8bd9cde7cef45b0853324600a087",
+                "responses": {
+                    "200": {
+                        "description": "Lista de ventas"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Ventas"
+                ],
+                "summary": "Registrar una venta",
+                "operationId": "54d69923d19875e6e3ec03123f318a87",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "ven_fecha": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2026-12-02"
+                                    },
+                                    "ven_hora": {
+                                        "type": "string",
+                                        "example": "14:30:00"
+                                    },
+                                    "ven_forma_pago": {
+                                        "type": "string",
+                                        "example": "Efectivo"
+                                    },
+                                    "ven_id_ciente": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "ven_id_empleado": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "ven_subtotal": {
+                                        "type": "number",
+                                        "example": 1500
+                                    },
+                                    "ven_iva": {
+                                        "type": "number",
+                                        "example": 240
+                                    },
+                                    "ven_total": {
+                                        "type": "number",
+                                        "example": 1740
+                                    }
+                                },
+                                "required": [
+                                    "ven_fecha",
+                                    "ven_hora",
+                                    "ven_forma_pago",
+                                    "ven_id_ciente",
+                                    "ven_id_empleado",
+                                    "ven_subtotal",
+                                    "ven_iva",
+                                    "ven_total"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Venta registrada correctamente"
+                    },
+                    "422": {
+                        "description": "Error de validación"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/ventas/{venta}": {
+            "get": {
+                "tags": [
+                    "Ventas"
+                ],
+                "summary": "Obtener una venta por ID",
+                "operationId": "f3bfd25f7233bdfebfd020a429e42294",
+                "parameters": [
+                    {
+                        "name": "venta",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Venta encontrada"
+                    },
+                    "404": {
+                        "description": "Venta no encontrada"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Ventas"
+                ],
+                "summary": "Actualizar una venta",
+                "operationId": "565d85689ac50ea3e2a1e5c09820e13a",
+                "parameters": [
+                    {
+                        "name": "venta",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "ven_fecha": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2026-12-02"
+                                    },
+                                    "ven_hora": {
+                                        "type": "string",
+                                        "example": "14:30:00"
+                                    },
+                                    "ven_forma_pago": {
+                                        "type": "string",
+                                        "example": "Efectivo"
+                                    },
+                                    "ven_id_ciente": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "ven_id_empleado": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "ven_subtotal": {
+                                        "type": "number",
+                                        "example": 1500
+                                    },
+                                    "ven_iva": {
+                                        "type": "number",
+                                        "example": 240
+                                    },
+                                    "ven_total": {
+                                        "type": "number",
+                                        "example": 1740
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Venta actualizada correctamente"
+                    },
+                    "404": {
+                        "description": "Venta no encontrada"
+                    },
+                    "422": {
+                        "description": "Error de validación"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Ventas"
+                ],
+                "summary": "Eliminar una venta",
+                "operationId": "2c84793219a44e37842b9f2b7572fe32",
+                "parameters": [
+                    {
+                        "name": "venta",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Venta eliminada correctamente"
+                    },
+                    "404": {
+                        "description": "Venta no encontrada"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/login": {
+            "post": {
+                "tags": [
+                    "Autenticación"
+                ],
+                "summary": "Iniciar sesión",
+                "operationId": "c5e838284c7f343f0e5e5fd589161c96",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "correo": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "example": "admin@llanteria.com"
+                                    },
+                                    "contraseña": {
+                                        "type": "string",
+                                        "example": "Admin12345"
+                                    }
+                                },
+                                "required": [
+                                    "correo",
+                                    "contraseña"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Inicio de sesión exitoso"
+                    },
+                    "401": {
+                        "description": "Credenciales inválidas"
+                    },
+                    "422": {
+                        "description": "Datos de validación incorrectos"
+                    }
+                }
+            }
+        },
+        "/api/logout": {
+            "post": {
+                "tags": [
+                    "Autenticación"
+                ],
+                "summary": "Cerrar sesión",
+                "operationId": "399284ae5e84627c95a691127018a412",
+                "responses": {
+                    "200": {
+                        "description": "Sesión cerrada correctamente"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        }
+    },
+    "components": {
+        "securitySchemes": {
+            "sanctum": {
+                "type": "http",
+                "name": "Authorization",
+                "in": "header",
+                "scheme": "bearer",
+                "bearerFormat": "token"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Clientes",
+            "description": "Clientes"
+        },
+        {
+            "name": "Detalle de ventas",
+            "description": "Detalle de ventas"
+        },
+        {
+            "name": "Empleados",
+            "description": "Empleados"
+        },
+        {
+            "name": "Productos",
+            "description": "Productos"
+        },
+        {
+            "name": "Proveedores",
+            "description": "Proveedores"
+        },
+        {
+            "name": "Ventas",
+            "description": "Ventas"
+        },
+        {
+            "name": "Autenticación",
+            "description": "Autenticación"
+        }
+    ]
+}

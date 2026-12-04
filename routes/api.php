@@ -30,7 +30,7 @@ Route::middleware('auth:sanctum')->group(function () {
     // Asignación de roles
     Route::post('/usuarios/{user}/asignar-rol', [UserRoleController::class, 'assignRole']);
 
-    // CRUD de clientes con permisos
+    // CRUD de clientes
     Route::apiResource('clientes', ClienteController::class)
         ->only(['index', 'show', 'store', 'update', 'destroy'])
         ->middlewareFor('index', 'can:ver-clientes')
@@ -39,7 +39,7 @@ Route::middleware('auth:sanctum')->group(function () {
         ->middlewareFor('update', 'can:editar-clientes')
         ->middlewareFor('destroy', 'can:eliminar-clientes');
 
-    // CRUD de empleados con permisos
+    // CRUD de empleados
     Route::apiResource('empleados', EmpleadoController::class)
         ->only(['index', 'show', 'store', 'update', 'destroy'])
         ->middlewareFor('index', 'can:ver-empleados')
@@ -48,7 +48,7 @@ Route::middleware('auth:sanctum')->group(function () {
         ->middlewareFor('update', 'can:editar-empleados')
         ->middlewareFor('destroy', 'can:eliminar-empleados');
 
-    // CRUD de productos con permisos
+    // CRUD de productos
     Route::apiResource('productos', ProductoController::class)
         ->only(['index', 'show', 'store', 'update', 'destroy'])
         ->middlewareFor('index', 'can:ver-productos')
@@ -57,7 +57,7 @@ Route::middleware('auth:sanctum')->group(function () {
         ->middlewareFor('update', 'can:editar-productos')
         ->middlewareFor('destroy', 'can:eliminar-productos');
 
-    // CRUD de proveedores con permisos
+    // CRUD de proveedores
     Route::apiResource('proveedores', ProveedorController::class)
         ->only(['index', 'show', 'store', 'update', 'destroy'])
         ->parameters(['proveedores' => 'proveedor'])
@@ -67,7 +67,7 @@ Route::middleware('auth:sanctum')->group(function () {
         ->middlewareFor('update', 'can:editar-proveedores')
         ->middlewareFor('destroy', 'can:eliminar-proveedores');
 
-    // CRUD de ventas con permisos
+    // CRUD de ventas
     Route::apiResource('ventas', VentaController::class)
         ->only(['index', 'show', 'store', 'update', 'destroy'])
         ->middlewareFor('index', 'can:ver-ventas')
@@ -76,7 +76,7 @@ Route::middleware('auth:sanctum')->group(function () {
         ->middlewareFor('update', 'can:editar-ventas')
         ->middlewareFor('destroy', 'can:eliminar-ventas');
 
-    // CRUD de detalles de ventas con permisos
+    // CRUD de detalles de ventas
     Route::apiResource('detalle-ventas', DetalleVentaController::class)
         ->only(['index', 'show', 'store', 'update', 'destroy'])
         ->middlewareFor('index', 'can:ver-detalle-ventas')
@@ -86,3 +86,7 @@ Route::middleware('auth:sanctum')->group(function () {
         ->middlewareFor('destroy', 'can:eliminar-detalle-ventas');
 });
 
+// Ruta para solicitudes OPTIONS (CORS)
+Route::options('/{any}', function () {
+    return response()->noContent();
+})->where('any', '.*');
