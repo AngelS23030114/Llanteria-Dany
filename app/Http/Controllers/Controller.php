@@ -5,8 +5,8 @@ use OpenApi\Attributes as OA;
 
 #[OA\Info(
     version: "1.0.0",
-    title: "My Application API",
-    description: "API documentation for My Application",
+    title: "API Llanteria Dany",
+    description: "Documentación de la API de Llanteria Dany",
     contact: new OA\Contact(
         name: "API Support",
         email: "support@example.com",
@@ -26,12 +26,8 @@ use OpenApi\Attributes as OA;
     name: "Authorization"
 )]
 #[OA\Server(
-    url: "-",
-    description: "Local development server"
-)]
-#[OA\Server(
-    url: "https://api.example.com",
-    description: "Production server"
+    url: "/",
+    description: "Servidor actual"
 )]
 abstract class Controller
 {
