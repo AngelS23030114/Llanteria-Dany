@@ -26,7 +26,7 @@ use OpenApi\Attributes as OA;
     name: "Authorization"
 )]
 #[OA\Server(
-    url: "http://localhost:8000",
+    url: "-",
     description: "Local development server"
 )]
 #[OA\Server(
