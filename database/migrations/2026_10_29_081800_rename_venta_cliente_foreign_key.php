@@ -6,23 +6,17 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    public function up(): void
-    {
-        if (Schema::hasColumn('ventas', 'ven_id_ciente')) {
-            Schema::table('ventas', function (Blueprint $table) {
-                $table->renameColumn('ven_id_ciente', 'ven_id_cliente');
-            });
-        }
-
-        if (Schema::hasColumn('ventas', 'ven_id_cliente')) {
-            Schema::table('ventas', function (Blueprint $table) {
-                $table->foreign('ven_id_cliente')
-                    ->references('cli_id_cliente')
-                    ->on('clientes')
-                    ->cascadeOnDelete();
-            });
-        }
+   public function up(): void
+{
+    if (Schema::hasColumn('ventas', 'ven_id_ciente') &&
+        !Schema::hasColumn('ventas', 'ven_id_cliente')) {
+        Schema::table('ventas', function (Blueprint $table) {
+            $table->renameColumn('ven_id_ciente', 'ven_id_cliente');
+        });
     }
+
+    //
+}
 
     public function down(): void
     {
