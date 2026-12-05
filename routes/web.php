@@ -2,9 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 
+// La página principal abre directamente la documentación de la API (Swagger)
 Route::get('/', function () {
-    return response()->json([
-        'proyecto' => 'Llanteria Dany API',
-        'estado' => 'Activo'
-    ]);
+    return redirect('/api/documentation');
 });
