@@ -23,12 +23,12 @@ class LoginController extends Controller
                         property: "correo",
                         type: "string",
                         format: "email",
-                        example: "admin@llanteria.com"
+                        example: "admin@llanteridany.com"
                     ),
                     new OA\Property(
                         property: "contraseña",
                         type: "string",
-                        example: "Admin12345"
+                        example: "Password123!"
                     )
                 ]
             )

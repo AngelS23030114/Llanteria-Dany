@@ -18,7 +18,7 @@ class RolePermissionSeeder extends Seeder
 
         // 1. Definir permisos por módulo
         $permisos = [
-            // Productos (llantas, rines, refacciones)
+            // Productos
             'productos.ver',
             'productos.crear',
             'productos.editar',
@@ -47,19 +47,30 @@ class RolePermissionSeeder extends Seeder
             'ventas.crear',
             'ventas.eliminar',
 
-            // Administración de Roles
+            // Roles
             'roles.asignar',
         ];
 
         foreach ($permisos as $permiso) {
-            Permission::firstOrCreate(['name' => $permiso, 'guard_name' => 'web']);
+            Permission::firstOrCreate([
+                'name' => $permiso,
+                'guard_name' => 'web'
+            ]);
         }
 
-        // 2. Crear Roles y asignarles sus permisos
-        $roleAdmin = Role::firstOrCreate(['name' => 'admin', 'guard_name' => 'web']);
+        // 2. Crear roles y asignar permisos
+        $roleAdmin = Role::firstOrCreate([
+            'name' => 'admin',
+            'guard_name' => 'web'
+        ]);
+
         $roleAdmin->syncPermissions(Permission::all());
 
-        $roleCajero = Role::firstOrCreate(['name' => 'cajero', 'guard_name' => 'web']);
+        $roleCajero = Role::firstOrCreate([
+            'name' => 'cajero',
+            'guard_name' => 'web'
+        ]);
+
         $roleCajero->syncPermissions([
             'productos.ver',
             'clientes.ver',
@@ -69,7 +80,11 @@ class RolePermissionSeeder extends Seeder
             'ventas.crear',
         ]);
 
-        $roleAlmacenista = Role::firstOrCreate(['name' => 'almacenista', 'guard_name' => 'web']);
+        $roleAlmacenista = Role::firstOrCreate([
+            'name' => 'almacenista',
+            'guard_name' => 'web'
+        ]);
+
         $roleAlmacenista->syncPermissions([
             'productos.ver',
             'productos.crear',
@@ -79,23 +94,42 @@ class RolePermissionSeeder extends Seeder
             'proveedores.editar',
         ]);
 
-        // 3. Crear usuarios de prueba y asignarles rol inicial
-        $admin = User::firstOrCreate(
+        // 3. Crear o actualizar usuarios
+
+        // Administrador: Gabriel
+        $admin = User::updateOrCreate(
             ['email' => 'admin@llanteridany.com'],
-            ['name' => 'Gabriel Administrador', 'password' => Hash::make('Password123!')]
+            [
+                'name' => 'Gabriel Administrador',
+                'password' => Hash::make('Password123!')
+            ]
         );
-        $admin->assignRole($roleAdmin);
 
-        $cajero = User::firstOrCreate(
+        $admin->syncRoles([$roleAdmin]);
+
+        // Cajero
+        $cajero = User::updateOrCreate(
             ['email' => 'cajero@llanteridany.com'],
-            ['name' => 'Angel Cajero', 'password' => Hash::make('Password123!')]
+            [
+                'name' => 'Angel Cajero',
+                'password' => Hash::make('Password123!')
+            ]
         );
-        $cajero->assignRole($roleCajero);
 
-        $almacenista = User::firstOrCreate(
+        $cajero->syncRoles([$roleCajero]);
+
+        // Almacenista
+        $almacenista = User::updateOrCreate(
             ['email' => 'almacen@llanteridany.com'],
-            ['name' => 'Yahir Almacenista', 'password' => Hash::make('Password123!')]
+            [
+                'name' => 'Yahir Almacenista',
+                'password' => Hash::make('Password123!')
+            ]
         );
-        $almacenista->assignRole($roleAlmacenista);
+
+        $almacenista->syncRoles([$roleAlmacenista]);
+
+        // Limpiar nuevamente la caché
+        app()[PermissionRegistrar::class]->forgetCachedPermissions();
     }
 }

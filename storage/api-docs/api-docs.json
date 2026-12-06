@@ -1,8 +1,8 @@
 {
     "openapi": "3.0.0",
     "info": {
-        "title": "My Application API",
-        "description": "API documentation for My Application",
+        "title": "API Llanteria Dany",
+        "description": "Documentación de la API de Llanteria Dany",
         "contact": {
             "name": "API Support",
             "url": "https://example.com/support",
@@ -16,12 +16,8 @@
     },
     "servers": [
         {
-            "url": "http://localhost:8000",
-            "description": "Local development server"
-        },
-        {
-            "url": "https://api.example.com",
-            "description": "Production server"
+            "url": "/",
+            "description": "Servidor actual"
         }
     ],
     "paths": {
@@ -1555,11 +1551,11 @@
                                     "correo": {
                                         "type": "string",
                                         "format": "email",
-                                        "example": "admin@llanteria.com"
+                                        "example": "admin@llanteridany.com"
                                     },
                                     "contraseña": {
                                         "type": "string",
-                                        "example": "Admin12345"
+                                        "example": "Password123!"
                                     }
                                 },
                                 "required": [
