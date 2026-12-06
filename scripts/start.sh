@@ -6,7 +6,7 @@ echo "==> Limpiando configuración"
 php artisan config:clear
 
 echo "==> Ejecutando migraciones"
-php artisan db:seed --force -vvv
+php artisan migrate --force
 
 # Los datos iniciales solo se cargan si la base de datos está vacía
 PRODUCTOS=$(php artisan tinker --execute='echo \App\Models\Producto::count();' | tail -n 1)
