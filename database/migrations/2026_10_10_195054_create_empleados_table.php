@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('emp_ap_paterno', 15);
             $table->string('emp_ap_mater', 15);
             $table->string('emp_correo', 35);
-            $table->string('emp_contrasena', 20);
+            $table->string('emp_contrasena', 255);
             $table->string('emp_telefono', 15);
             $table->string('emp_telefono_emergencia', 15);
             $table->date('emp_fecha_ingreso');

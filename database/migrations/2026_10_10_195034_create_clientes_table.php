@@ -17,9 +17,9 @@ return new class extends Migration
             $table->string('cli_ap_paterno', 15);
             $table->string('cli_ap_mater', 15);
             $table->string('cli_correo', 35);
-            $table->string('cli_contrasena', 20);
+            $table->string('cli_contrasena', 255);
             $table->string('cli_telefono', 15);
-            $table->char('cli_tipo_cliente', 1);
+            $table->string('cli_tipo_cliente', 20);
             $table->string('cli_calle', 20);
             $table->integer('cli_numero_exterior');
             $table->integer('cli_numero_interior')->nullable();
