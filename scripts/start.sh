@@ -1,3 +1,4 @@
+
 #!/bin/sh
 # Script que Render ejecuta cada vez que arranca el servicio
 set -e
@@ -8,8 +9,12 @@ php artisan config:clear
 echo "==> Ejecutando migraciones"
 php artisan migrate --force
 
+echo "==> Actualizando roles y permisos"
+php artisan db:seed --class=RolePermissionSeeder --force
+
 # Los datos iniciales solo se cargan si la base de datos está vacía
 PRODUCTOS=$(php artisan tinker --execute='echo \App\Models\Producto::count();' | tail -n 1)
+
 if [ "$PRODUCTOS" = "0" ]; then
     echo "==> Base de datos vacía: cargando datos iniciales"
     php artisan db:seed --force

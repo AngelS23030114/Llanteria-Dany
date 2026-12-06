@@ -13,39 +13,46 @@ class RolePermissionSeeder extends Seeder
 {
     public function run(): void
     {
-        // Limpiar caché de permisos de Spatie
+        // Limpiar caché de permisos
         app()[PermissionRegistrar::class]->forgetCachedPermissions();
 
-        // 1. Definir permisos por módulo
+        // 1. Definir permisos
         $permisos = [
             // Productos
-            'productos.ver',
-            'productos.crear',
-            'productos.editar',
-            'productos.eliminar',
+            'ver-productos',
+            'crear-productos',
+            'editar-productos',
+            'eliminar-productos',
 
             // Proveedores
-            'proveedores.ver',
-            'proveedores.crear',
-            'proveedores.editar',
-            'proveedores.eliminar',
+            'ver-proveedores',
+            'crear-proveedores',
+            'editar-proveedores',
+            'eliminar-proveedores',
 
             // Clientes
-            'clientes.ver',
-            'clientes.crear',
-            'clientes.editar',
-            'clientes.eliminar',
+            'ver-clientes',
+            'crear-clientes',
+            'editar-clientes',
+            'eliminar-clientes',
 
             // Empleados
-            'empleados.ver',
-            'empleados.crear',
-            'empleados.editar',
-            'empleados.eliminar',
+            'ver-empleados',
+            'crear-empleados',
+            'editar-empleados',
+            'eliminar-empleados',
 
             // Ventas
-            'ventas.ver',
-            'ventas.crear',
-            'ventas.eliminar',
+            'ver-ventas',
+            'crear-ventas',
+            'editar-ventas',
+            'eliminar-ventas',
+
+            // Detalle de ventas
+            'ver-detalle-ventas',
+            'crear-detalle-ventas',
+            'editar-detalle-ventas',
+            'eliminar-detalle-ventas',
 
             // Roles
             'roles.asignar',
@@ -54,44 +61,47 @@ class RolePermissionSeeder extends Seeder
         foreach ($permisos as $permiso) {
             Permission::firstOrCreate([
                 'name' => $permiso,
-                'guard_name' => 'web'
+                'guard_name' => 'web',
             ]);
         }
 
-        // 2. Crear roles y asignar permisos
+        // 2. Crear roles
         $roleAdmin = Role::firstOrCreate([
             'name' => 'admin',
-            'guard_name' => 'web'
+            'guard_name' => 'web',
         ]);
 
-        $roleAdmin->syncPermissions(Permission::all());
+        // Administrador tiene todos los permisos
+        $roleAdmin->syncPermissions(
+            Permission::where('guard_name', 'web')->get()
+        );
 
         $roleCajero = Role::firstOrCreate([
             'name' => 'cajero',
-            'guard_name' => 'web'
+            'guard_name' => 'web',
         ]);
 
         $roleCajero->syncPermissions([
-            'productos.ver',
-            'clientes.ver',
-            'clientes.crear',
-            'clientes.editar',
-            'ventas.ver',
-            'ventas.crear',
+            'ver-productos',
+            'ver-clientes',
+            'crear-clientes',
+            'editar-clientes',
+            'ver-ventas',
+            'crear-ventas',
         ]);
 
         $roleAlmacenista = Role::firstOrCreate([
             'name' => 'almacenista',
-            'guard_name' => 'web'
+            'guard_name' => 'web',
         ]);
 
         $roleAlmacenista->syncPermissions([
-            'productos.ver',
-            'productos.crear',
-            'productos.editar',
-            'proveedores.ver',
-            'proveedores.crear',
-            'proveedores.editar',
+            'ver-productos',
+            'crear-productos',
+            'editar-productos',
+            'ver-proveedores',
+            'crear-proveedores',
+            'editar-proveedores',
         ]);
 
         // 3. Crear o actualizar usuarios
@@ -101,7 +111,7 @@ class RolePermissionSeeder extends Seeder
             ['email' => 'admin@llanteridany.com'],
             [
                 'name' => 'Gabriel Administrador',
-                'password' => Hash::make('Password123!')
+                'password' => Hash::make('Password123!'),
             ]
         );
 
@@ -112,7 +122,7 @@ class RolePermissionSeeder extends Seeder
             ['email' => 'cajero@llanteridany.com'],
             [
                 'name' => 'Angel Cajero',
-                'password' => Hash::make('Password123!')
+                'password' => Hash::make('Password123!'),
             ]
         );
 
@@ -123,13 +133,13 @@ class RolePermissionSeeder extends Seeder
             ['email' => 'almacen@llanteridany.com'],
             [
                 'name' => 'Yahir Almacenista',
-                'password' => Hash::make('Password123!')
+                'password' => Hash::make('Password123!'),
             ]
         );
 
         $almacenista->syncRoles([$roleAlmacenista]);
 
-        // Limpiar nuevamente la caché
+        // Limpiar caché nuevamente
         app()[PermissionRegistrar::class]->forgetCachedPermissions();
     }
 }
